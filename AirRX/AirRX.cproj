@@ -121,10 +121,19 @@
     </ToolchainSettings>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="boardconfig.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="dcc.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="dcc.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="dccdecode.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="dccdecode.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="eedata.c">
@@ -142,10 +151,13 @@
     <Compile Include="servotimer.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="spi.c">
+    <Compile Include="cc1101.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="spi.h">
+    <Compile Include="cc1101.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="cc1101_config.h">
       <SubType>compile</SubType>
     </Compile>
   </ItemGroup>

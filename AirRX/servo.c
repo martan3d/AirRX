@@ -14,7 +14,7 @@
 #include <avr/io.h>
 #include <avr/interrupt.h>
 #include <string.h>
-#include "spi.h"
+#include "boardconfig.h"
 #include "servotimer.h" 
 #include "eedata.h"
 

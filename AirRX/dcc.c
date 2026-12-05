@@ -11,8 +11,21 @@ All rights reserved.
 #include <avr/interrupt.h>
 #include <string.h>
 #include "dcc.h"
+#include "boardconfig.h"
 
 void setFlag();
+
+/*
+ * A pulse (rising to falling edge on INT0) longer than this is a DCC "0",
+ * shorter is a "1". Nominal half-bit widths are 58 us ("1") and 100 us ("0"),
+ * so the midpoint would be ~79 us; 90 us is the value this firmware has always
+ * used. Timer1 runs at F_CPU/8 (servo.c: TCCR1B = 0x02).
+ *
+ * Tune this with your analyzer: capture the raw GDO0 pulse widths at the
+ * receiver and set the threshold between the two clusters.
+ */
+#define DCC_ZERO_THRESHOLD_US     90
+#define DCC_ZERO_THRESHOLD_TICKS  ((int16_t)(((uint32_t)DCC_ZERO_THRESHOLD_US * (F_CPU / 8UL)) / 1000000UL))
 
 
 #define PREAMBLE 0
@@ -53,7 +66,7 @@ void dccInit(void)
 {
   State  = PREAMBLE;        // Pin change interrupt
   iState = RISINGEDGE;
-  DDRB   &= 0xf7;           // Pin PB2 is input  ?? FIXME?
+  DDRB   &= ~(1<<PB2);      // INT0 = PB2 is an input (0xf7 used to clear PB3 instead; PB2 was only an input by reset default)
   BitCount = 0;
   MCUCR = 3;                // rising edge
   GIMSK = (1<<INT0);        // EXT INT 0 enabled only
@@ -71,7 +84,7 @@ ISR(EXT_INT0_vect)
              
         case FALLINGEDGE:
              dnow = TCNT1 - usec;               // Longer pulse is a zero, short is one
-             if ( dnow > 90 )
+             if ( dnow > DCC_ZERO_THRESHOLD_TICKS )
               {
                 DccBitVal = 0;                  // Longer is a zero
               }            

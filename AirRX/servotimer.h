@@ -9,7 +9,7 @@
 #ifndef SERVOTIMER_H_
 #define SERVOTIMER_H_
 
-#define F_CPU  8000000
+#include "boardconfig.h"      // F_CPU and radio selection live here now
 
 #define FORWARD 0
 #define REVERSE 1
